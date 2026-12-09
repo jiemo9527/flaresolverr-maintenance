@@ -24,7 +24,13 @@ docker build --pull=false --progress=plain -t flaresolverr-maintenance:3.5.2-cft
 
 部署前备份 Compose、配置和实际旧镜像 ID。回滚使用实际旧镜像 ID，不能直接恢复可能已变化的浮动 latest。只重建本服务，保留现有挂载。不要将无鉴权的浏览器代理直接开放到公网。
 
-此仓库保存 Dockerfile 与构建说明。尚未发布 GHCR/Docker Hub 镜像，也未配置自动构建或定时更新。
+GitHub Actions 在 main 的构建文件更新或手动触发时，先构建并执行真实浏览器请求测试，通过后发布到 **GitHub Packages / GHCR**：
+
+```sh
+docker pull ghcr.io/jiemo9527/flaresolverr-maintenance:latest
+```
+
+同时发布 `sha-<完整提交SHA>` 标签用于追踪。当前仅 linux/amd64；不自动更新生产服务，不设定时更新任务。
 
 ## 上游与许可
 
