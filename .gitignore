@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.log
+*.tar
+*.tar.gz
+*.zip
+backups/
+config/
+__pycache__/
